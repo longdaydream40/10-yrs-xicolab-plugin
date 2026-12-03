@@ -1,0 +1,133 @@
+{
+  "$schema": "https://raw.githubusercontent.com/longdaydream40/XI-colab-plugin-protocol/main/xicolab-plugin.schema.json",
+  "schema_version": 1,
+  "id": "10-yrs-matte-cel",
+  "name": "10 yrs. Matte Cel Style (Krea 2 Turbo)",
+  "version": "1.0.0",
+  "description": "《10 yrs.》独立动画短片哑光赛璐璐画风包：基于 Krea 2 Turbo（8 步蒸馏）与免训练 Style Transfer 注意力层注入，配合全内置胶片后期链（边缘微光晕、抬高黑位、轻颗粒）输出纯净底图（raw_cel）与 MV 成片静帧（graded_mv）。",
+  "author": "sanli",
+  "homepage": "https://github.com/longdaydream40/10-yrs-xicolab-plugin",
+  "tags": [
+    "krea2",
+    "krea2-turbo",
+    "anime",
+    "cel-shading",
+    "style-transfer",
+    "short-film"
+  ],
+  "runtime": {
+    "recommended_gpu": "L4",
+    "high_memory": false,
+    "min_vram_gb": 16,
+    "comfy_commit": null,
+    "extra_pip": [],
+    "required_nodes": [
+      "UNETLoader",
+      "CLIPLoader",
+      "VAELoader",
+      "CLIPTextEncode",
+      "ConditioningZeroOut",
+      "KSampler",
+      "VAEDecode",
+      "LoadImage",
+      "SaveImage",
+      "ImageBlur",
+      "ImageBlend",
+      "EmptyImage",
+      "ImageAddNoise",
+      "Krea2SizePreset",
+      "Krea2StyleReference",
+      "Krea2StyleTransfer",
+      "Krea2TwoStyleReferences",
+      "Krea2TwoStyleTransfer"
+    ],
+    "comfy_settings": {
+      "Comfy.Graph.LinkMarkers": 2
+    }
+  },
+  "workflows": [
+    {
+      "path": "workflows/krea2_10yrs_single_ref_postfx.json",
+      "name": "10 yrs. Single-Ref Matte Cel + MV Film PostFX",
+      "description": "主力单参考图工作流：按场次切换 Mood A（柔和雪景）或 Mood B（落日撞色），输出 raw_cel 纯净底图与 graded_mv 胶片成片。"
+    },
+    {
+      "path": "workflows/krea2_10yrs_dual_ref_postfx.json",
+      "name": "10 yrs. Dual-Ref Style Blend + MV Film PostFX",
+      "description": "双参考图阶段混融实验工作流：主参考图锚定线条与哑光赛璐璐质感（first_phase_ratio=0.75），副参考图混入辅助光影色调。"
+    }
+  ],
+  "sample_inputs": [
+    {
+      "path": "style_refs/ref_01_moodA_closeup_1x1.png",
+      "filename": "ref_01_moodA_closeup_1x1.png"
+    },
+    {
+      "path": "style_refs/ref_02_moodA_snow_16x9.png",
+      "filename": "ref_02_moodA_snow_16x9.png"
+    },
+    {
+      "path": "style_refs/ref_03_moodB_sunset_16x9.png",
+      "filename": "ref_03_moodB_sunset_16x9.png"
+    }
+  ],
+  "custom_nodes": [
+    {
+      "name": "ComfyUI-Krea2-StyleTransfer",
+      "repo": "https://github.com/nkxx188/ComfyUI-Krea2-StyleTransfer.git",
+      "commit": "b30d495ab7e5626a2effc72a071430297643b718",
+      "ref": "main",
+      "install_requirements": false,
+      "pip": [],
+      "config_files": [],
+      "inline_config": {}
+    }
+  ],
+  "models": [
+    {
+      "id": "krea2-turbo-fp8-scaled",
+      "name": "Krea 2 Turbo (FP8 Scaled)",
+      "target": "diffusion_models",
+      "source": "huggingface",
+      "repo_id": "Comfy-Org/Krea-2",
+      "revision": "main",
+      "repo_file": "diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+      "filename": "krea2_turbo_fp8_scaled.safetensors",
+      "file_format": "safetensors",
+      "sha256": "eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1",
+      "required": true,
+      "preload": true,
+      "notes": "Krea 2 8-step distilled FP8 diffusion model (~12.24 GiB)."
+    },
+    {
+      "id": "qwen3vl-4b-fp8-scaled",
+      "name": "Qwen3-VL 4B Text Encoder (FP8 Scaled)",
+      "target": "text_encoders",
+      "source": "huggingface",
+      "repo_id": "Comfy-Org/Krea-2",
+      "revision": "main",
+      "repo_file": "text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+      "filename": "qwen3vl_4b_fp8_scaled.safetensors",
+      "file_format": "safetensors",
+      "sha256": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+      "required": true,
+      "preload": true,
+      "notes": "Krea 2 text encoder loaded via CLIPLoader(type='krea2') (~4.88 GiB)."
+    },
+    {
+      "id": "qwen-image-vae",
+      "name": "Qwen Image VAE",
+      "target": "vae",
+      "source": "huggingface",
+      "repo_id": "Comfy-Org/Krea-2",
+      "revision": "main",
+      "repo_file": "vae/qwen_image_vae.safetensors",
+      "filename": "qwen_image_vae.safetensors",
+      "file_format": "safetensors",
+      "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+      "required": true,
+      "preload": true,
+      "notes": "Standard Qwen Image VAE for Krea 2 (~242 MiB)."
+    }
+  ]
+}

@@ -1,0 +1,1038 @@
+{
+  "id": "92bdd944-410f-4d7b-8212-47175678b290",
+  "revision": 0,
+  "last_node_id": 26,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -480,
+        -240
+      ],
+      "size": [
+        310,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_fp8_scaled.safetensors",
+        "default"
+      ],
+      "title": "UNET Loader - Krea2 Turbo"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -480,
+        -110
+      ],
+      "size": [
+        310,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "title": "CLIP Loader - Qwen3-VL (krea2)"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -480,
+        40
+      ],
+      "size": [
+        310,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            3,
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "title": "VAE Loader - Qwen Image VAE"
+    },
+    {
+      "id": 4,
+      "type": "Krea2SizePreset",
+      "pos": [
+        -480,
+        140
+      ],
+      "size": [
+        310,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            4,
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2SizePreset"
+      },
+      "widgets_values": [
+        "1K",
+        "16:9",
+        1
+      ],
+      "title": "Size Preset (1K 16:9 = 1360x768)"
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [
+        -90,
+        -240
+      ],
+      "size": [
+        290,
+        340
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "10-yrs-matte-cel/ref_02_moodA_snow_16x9.png",
+        "image"
+      ],
+      "title": "Style Reference Image (Mood A / Mood B)"
+    },
+    {
+      "id": 6,
+      "type": "Krea2StyleReference",
+      "pos": [
+        230,
+        -240
+      ],
+      "size": [
+        260,
+        122
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "name": "target_latent",
+          "type": "LATENT",
+          "link": 4
+        },
+        {
+          "name": "reference_image",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reference_latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "reference_preview",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "debug",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2StyleReference"
+      },
+      "widgets_values": [
+        "crop",
+        "lanczos"
+      ],
+      "title": "Krea2 Style Reference"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -90,
+        140
+      ],
+      "size": [
+        580,
+        220
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            7,
+            8,
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "A 2D indie anime short film cel animation frame, medium close-up shot in 16:9 widescreen. A young girl with pale lavender-silver windswept hair wearing a beige knit pom-pom beanie, matching ribbed scarf, and matte charcoal oversized coat, gentle happy smile, looking aside. Drawn with clean thin dark charcoal-brown ink outlines, subtle hand-drawn crease ticks, flat two-tone matte cel shading with zero glossy hair highlights and zero 3D gradients. Background is an out-of-focus snowfield and muted purple-grey mountain ridge with heavy shallow depth-of-field lens blur and zero background lineart. Muted cozy colors, soft diffuse overcast daylight, cinematic anime MV still, pure imagery with no text or watermark."
+      ],
+      "title": "Prompt (Matte Cel Skeleton + Shot)"
+    },
+    {
+      "id": 8,
+      "type": "Krea2StyleTransfer",
+      "pos": [
+        230,
+        -80
+      ],
+      "size": [
+        260,
+        160
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "reference_latent",
+          "type": "LATENT",
+          "link": 6
+        },
+        {
+          "name": "ref_conditioning",
+          "type": "CONDITIONING",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "rf_reference",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "debug",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2StyleTransfer"
+      },
+      "widgets_values": [
+        "recommended",
+        1.0,
+        0.65,
+        1.0,
+        1.06,
+        "flowturbo_pc",
+        0.5,
+        2.5,
+        1.04,
+        0.0,
+        1.0,
+        1.1,
+        0.85,
+        "7-27"
+      ],
+      "title": "Krea2 Style Transfer"
+    },
+    {
+      "id": 9,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        230,
+        400
+      ],
+      "size": [
+        260,
+        60
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": [],
+      "title": "Negative (Zero Out for CFG 1.0)"
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [
+        560,
+        -240
+      ],
+      "size": [
+        300,
+        280
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 10
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 11
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        709359719515269,
+        "randomize",
+        8,
+        1.0,
+        "euler_ancestral",
+        "simple",
+        1.0
+      ],
+      "title": "KSampler - Krea2 Turbo (8 steps, CFG 1.0)"
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [
+        560,
+        120
+      ],
+      "size": [
+        260,
+        75
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "VAE Decode"
+    },
+    {
+      "id": 20,
+      "type": "SaveImage",
+      "pos": [
+        880,
+        120
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "10yrs/raw_cel"
+      ],
+      "title": "Save Clean Cel Base (Raw)"
+    },
+    {
+      "id": 21,
+      "type": "ImageBlur",
+      "pos": [
+        1160,
+        -220
+      ],
+      "size": [
+        260,
+        100
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ImageBlur"
+      },
+      "widgets_values": [
+        12,
+        4.5
+      ],
+      "title": "Halation Blur"
+    },
+    {
+      "id": 22,
+      "type": "ImageBlend",
+      "pos": [
+        1450,
+        -220
+      ],
+      "size": [
+        260,
+        120
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ImageBlend"
+      },
+      "widgets_values": [
+        0.14,
+        "screen"
+      ],
+      "title": "Add Edge Halation (Screen 0.14)"
+    },
+    {
+      "id": 23,
+      "type": "EmptyImage",
+      "pos": [
+        1160,
+        -60
+      ],
+      "size": [
+        260,
+        130
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        64,
+        64,
+        1,
+        1773594
+      ],
+      "title": "Black Floor Tint (0x1b101a Mood A / 0x080c2c Mood B)"
+    },
+    {
+      "id": 24,
+      "type": "ImageBlend",
+      "pos": [
+        1450,
+        -60
+      ],
+      "size": [
+        260,
+        120
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ImageBlend"
+      },
+      "widgets_values": [
+        0.65,
+        "screen"
+      ],
+      "title": "Lift Black Floor (Screen 0.65)"
+    },
+    {
+      "id": 25,
+      "type": "ImageAddNoise",
+      "pos": [
+        1450,
+        110
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ImageAddNoise"
+      },
+      "widgets_values": [
+        42,
+        "randomize",
+        0.015
+      ],
+      "title": "Subtle Film Grain (0.015)"
+    },
+    {
+      "id": 26,
+      "type": "SaveImage",
+      "pos": [
+        1740,
+        -220
+      ],
+      "size": [
+        340,
+        380
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "10yrs/graded_mv"
+      ],
+      "title": "Save Graded MV Frame"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      6,
+      0,
+      "VAE"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      1,
+      "LATENT"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      2,
+      "IMAGE"
+    ],
+    [
+      6,
+      6,
+      0,
+      8,
+      1,
+      "LATENT"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      7,
+      0,
+      9,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      8,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      7,
+      0,
+      10,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      11,
+      9,
+      0,
+      10,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      4,
+      0,
+      10,
+      3,
+      "LATENT"
+    ],
+    [
+      13,
+      10,
+      0,
+      11,
+      0,
+      "LATENT"
+    ],
+    [
+      14,
+      3,
+      0,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      11,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      11,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      11,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      21,
+      0,
+      22,
+      1,
+      "IMAGE"
+    ],
+    [
+      19,
+      22,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      23,
+      0,
+      24,
+      1,
+      "IMAGE"
+    ],
+    [
+      21,
+      24,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      25,
+      0,
+      26,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1. Models & Resolution",
+      "bounding": [
+        -500,
+        -300,
+        360,
+        790
+      ],
+      "color": "#3f789e"
+    },
+    {
+      "id": 2,
+      "title": "2. Prompt & Style Reference",
+      "bounding": [
+        -110,
+        -300,
+        620,
+        860
+      ],
+      "color": "#8a6845"
+    },
+    {
+      "id": 3,
+      "title": "3. Krea2 Turbo Sampling & Clean Cel Output",
+      "bounding": [
+        540,
+        -300,
+        560,
+        740
+      ],
+      "color": "#3f6e59"
+    },
+    {
+      "id": 4,
+      "title": "4. Deterministic MV Film Post-FX (Bloom + Lifted Black + Grain)",
+      "bounding": [
+        1130,
+        -300,
+        960,
+        740
+      ],
+      "color": "#6f4978"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "note": "10 yrs. Krea2 Turbo Single-Ref Matte Cel + Film PostFX workflow. Place style_refs/ PNGs in ComfyUI/input/ and switch LoadImage between Mood A and Mood B.",
+    "ds": {
+      "scale": 0.6,
+      "offset": [
+        550,
+        380
+      ]
+    },
+    "frontendVersion": "1.45.19"
+  },
+  "version": 0.4
+}
